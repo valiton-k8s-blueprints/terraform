@@ -11,13 +11,30 @@ data "openstack_compute_flavor_v2" "controlplane_flavor" {
   name = var.controlplane_instance_flavor
 }
 
+data "ct_config" "worker_ignition" {
+  count   = var.provisioning_format == "flatcar" ? 1 : 0
+  strict  = true
+  content = var.worker_user_data
+}
+
+data "ct_config" "controlplane_ignition" {
+  count   = var.provisioning_format == "flatcar" ? 1 : 0
+  strict  = true
+  content = var.controlplane_user_data
+}
+
+locals {
+  worker_user_data       = var.provisioning_format == "ignition" ? data.ct_config.worker_ignition[0].rendered : var.worker_user_data
+  controlplane_user_data = var.provisioning_format == "ignition" ? data.ct_config.controlplane_ignition[0].rendered : var.controlplane_user_data
+}
+
 resource "openstack_compute_instance_v2" "worker" {
   count = var.worker_count
 
   name              = "${var.name_prefix}-worker-${count.index}"
   availability_zone = var.availability_zone
   flavor_id         = data.openstack_compute_flavor_v2.worker_flavor.id
-  user_data         = var.worker_user_data
+  user_data         = local.worker_user_data
   key_pair          = var.keypair_name
 
   block_device {
@@ -45,7 +62,7 @@ resource "openstack_compute_instance_v2" "controlplane" {
   name              = "${var.name_prefix}-controlplane-${count.index}"
   availability_zone = var.availability_zone
   flavor_id         = data.openstack_compute_flavor_v2.controlplane_flavor.id
-  user_data         = var.controlplane_user_data
+  user_data         = local.controlplane_user_data
   key_pair          = var.keypair_name
 
   block_device {

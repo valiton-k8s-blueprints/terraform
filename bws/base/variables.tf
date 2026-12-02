@@ -218,3 +218,14 @@ variable "keystone_auth_port" {
   type        = number
 }
 
+variable "controlplane_user_data" {
+  description = "User data to pass to controlplane instances"
+  type        = string
+  default     = null
+}
+
+variable "worker_user_data" {
+  description = "User data to pass to worker instances"
+  type        = string
+  default     = null
+}
