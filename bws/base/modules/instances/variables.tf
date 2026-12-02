@@ -84,7 +84,7 @@ variable "provisioning_format" {
   type        = string
   default     = "cloud-init"
   validation {
-    condition     = contains(["cloud-init", "flatcar"], var.provisioning_format)
+    condition     = contains(["cloud-init", "ignition"], var.provisioning_format)
     error_message = "Valid values for provisioning_format are cloud-init or ignition"
   }
 }
