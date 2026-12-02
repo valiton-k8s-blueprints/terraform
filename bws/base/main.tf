@@ -130,7 +130,12 @@ locals {
   controlplane_user_data = {
     talos   = var.k8s_distribution == "talos" ? module.talos-config[0].controlplane_machine_configuration : null
     kubeone = var.k8s_distribution == "kubeone" ? module.kubeone-config[0].controlplane_userdata : null
-    k0s     = null
+    k0s     = var.controlplane_user_data
+  }
+  worker_user_data = {
+    talos   = var.k8s_distribution == "talos" ? module.talos-config[0].worker_machine_configuration : null
+    kubeone = null
+    k0s     = var.worker_user_data
   }
 }
 
@@ -146,7 +151,7 @@ module "instances" {
   worker_volume_type           = var.worker_volume_type
   worker_volume_size           = var.worker_volume_size
   worker_port_id               = module.network.worker_port_id
-  worker_user_data             = var.k8s_distribution == "talos" ? module.talos-config[0].worker_machine_configuration : null
+  worker_user_data             = local.worker_user_data[var.k8s_distribution]
   controlplane_instance_flavor = var.controlplane_instance_flavor
   controlplane_volume_type     = var.controlplane_volume_type
   controlplane_volume_size     = var.controlplane_volume_size

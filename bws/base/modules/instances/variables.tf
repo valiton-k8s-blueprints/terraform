@@ -78,3 +78,13 @@ variable "keypair_name" {
   description = "Name of existing SSH key pair"
   type        = string
 }
+
+variable "provisioning_format" {
+  description = "Format of the provisioning of the machines created, either cloud-init or ignition"
+  type        = string
+  default     = "cloud-init"
+  validation {
+    condition     = contains(["cloud-init", "flatcar"], var.provisioning_format)
+    error_message = "Valid values for provisioning_format are cloud-init or ignition"
+  }
+}
