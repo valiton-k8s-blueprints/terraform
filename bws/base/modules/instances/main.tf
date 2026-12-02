@@ -14,10 +14,11 @@ data "openstack_compute_flavor_v2" "controlplane_flavor" {
 resource "openstack_compute_instance_v2" "worker" {
   count = var.worker_count
 
-  name      = "${var.name_prefix}-worker-${count.index}"
-  flavor_id = data.openstack_compute_flavor_v2.worker_flavor.id
-  user_data = var.worker_user_data
-  key_pair  = var.keypair_name
+  name              = "${var.name_prefix}-worker-${count.index}"
+  availability_zone = var.availability_zone
+  flavor_id         = data.openstack_compute_flavor_v2.worker_flavor.id
+  user_data         = var.worker_user_data
+  key_pair          = var.keypair_name
 
   block_device {
     uuid                  = data.openstack_images_image_v2.image.id
@@ -41,10 +42,11 @@ resource "openstack_compute_instance_v2" "worker" {
 resource "openstack_compute_instance_v2" "controlplane" {
   count = var.controlplane_count
 
-  name      = "${var.name_prefix}-controlplane-${count.index}"
-  flavor_id = data.openstack_compute_flavor_v2.controlplane_flavor.id
-  user_data = var.controlplane_user_data
-  key_pair  = var.keypair_name
+  name              = "${var.name_prefix}-controlplane-${count.index}"
+  availability_zone = var.availability_zone
+  flavor_id         = data.openstack_compute_flavor_v2.controlplane_flavor.id
+  user_data         = var.controlplane_user_data
+  key_pair          = var.keypair_name
 
   block_device {
     uuid                  = data.openstack_images_image_v2.image.id

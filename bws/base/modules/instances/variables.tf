@@ -3,6 +3,12 @@ variable "name_prefix" {
   type        = string
 }
 
+variable "availability_zone" {
+  description = "Availability zone for the instance"
+  type        = string
+  default     = ""
+}
+
 variable "worker_count" {
   description = "Number of worker nodes"
   type        = number
