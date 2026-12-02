@@ -138,6 +138,7 @@ module "instances" {
   source = "./modules/instances"
 
   name_prefix                  = var.base_name
+  availability_zone            = var.availability_zone
   worker_count                 = var.worker_count
   controlplane_count           = var.controlplane_count
   image_name                   = var.image_name
