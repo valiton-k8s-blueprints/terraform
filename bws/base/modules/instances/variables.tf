@@ -47,6 +47,7 @@ variable "worker_port_id" {
 variable "worker_user_data" {
   description = "User data for worker"
   type        = string
+  default     = ""
 }
 
 variable "controlplane_instance_flavor" {
@@ -72,6 +73,7 @@ variable "controlplane_port_id" {
 variable "controlplane_user_data" {
   description = "User data for controlpane"
   type        = string
+  default     = ""
 }
 
 variable "keypair_name" {
