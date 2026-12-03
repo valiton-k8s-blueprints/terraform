@@ -25,7 +25,7 @@ data "ct_config" "controlplane_ignition" {
 
 locals {
   worker_user_data       = var.provisioning_format == "ignition" && var.worker_user_data != null ? data.ct_config.worker_ignition[0].rendered : var.worker_user_data
-  controlplane_user_data = var.provisioning_format == "ignition" && var.controlplane_user_data  != null ? data.ct_config.controlplane_ignition[0].rendered : var.controlplane_user_data
+  controlplane_user_data = var.provisioning_format == "ignition" && var.controlplane_user_data != null ? data.ct_config.controlplane_ignition[0].rendered : var.controlplane_user_data
 }
 
 resource "openstack_compute_instance_v2" "worker" {

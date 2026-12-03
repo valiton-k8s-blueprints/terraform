@@ -239,3 +239,9 @@ variable "provisioning_format" {
     error_message = "Valid values for provisioning_format are cloud-init or ignition"
   }
 }
+
+variable "ssh_username" {
+  description = "Username for ssh connection"
+  type        = string
+  default     = null
+}

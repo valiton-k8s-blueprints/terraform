@@ -7,7 +7,7 @@ locals {
       kube_api_external_ip : var.kube_api_external_ip,
       kube_api_external_port : var.kube_api_external_port,
       k0s_version : var.k0s_version,
-      ssh_username : "ubuntu",
+      ssh_username : var.ssh_username,
       ssh_port : 22,
       controlplane_instances : var.controlplane_instances,
       worker_instances : var.worker_instances,
