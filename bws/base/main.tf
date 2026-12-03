@@ -124,6 +124,8 @@ module "k0s-bootstrap" {
   k8s_keystone_ca             = module.config.k8s_keystone_ca
 
   os_token = var.os_token
+
+  ssh_username = var.ssh_username
 }
 
 locals {
