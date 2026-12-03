@@ -12,20 +12,20 @@ data "openstack_compute_flavor_v2" "controlplane_flavor" {
 }
 
 data "ct_config" "worker_ignition" {
-  count   = var.provisioning_format == "ignition" && var.worker_user_data ? 1 : 0
+  count   = var.provisioning_format == "ignition" && var.worker_user_data != null ? 1 : 0
   strict  = true
   content = var.worker_user_data
 }
 
 data "ct_config" "controlplane_ignition" {
-  count   = var.provisioning_format == "ignition" && var.controlplane_user_data ? 1 : 0
+  count   = var.provisioning_format == "ignition" && var.controlplane_user_data != null ? 1 : 0
   strict  = true
   content = var.controlplane_user_data
 }
 
 locals {
-  worker_user_data       = var.provisioning_format == "ignition" && var.worker_user_data ? data.ct_config.worker_ignition[0].rendered : var.worker_user_data
-  controlplane_user_data = var.provisioning_format == "ignition" && var.controlplane_user_data ? data.ct_config.controlplane_ignition[0].rendered : var.controlplane_user_data
+  worker_user_data       = var.provisioning_format == "ignition" && var.worker_user_data != null ? data.ct_config.worker_ignition[0].rendered : var.worker_user_data
+  controlplane_user_data = var.provisioning_format == "ignition" && var.controlplane_user_data  != null ? data.ct_config.controlplane_ignition[0].rendered : var.controlplane_user_data
 }
 
 resource "openstack_compute_instance_v2" "worker" {
