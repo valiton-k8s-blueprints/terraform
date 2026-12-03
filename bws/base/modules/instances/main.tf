@@ -12,13 +12,13 @@ data "openstack_compute_flavor_v2" "controlplane_flavor" {
 }
 
 data "ct_config" "worker_ignition" {
-  count   = var.provisioning_format == "flatcar" ? 1 : 0
+  count   = var.provisioning_format == "ignition" ? 1 : 0
   strict  = true
   content = var.worker_user_data
 }
 
 data "ct_config" "controlplane_ignition" {
-  count   = var.provisioning_format == "flatcar" ? 1 : 0
+  count   = var.provisioning_format == "ignition" ? 1 : 0
   strict  = true
   content = var.controlplane_user_data
 }
