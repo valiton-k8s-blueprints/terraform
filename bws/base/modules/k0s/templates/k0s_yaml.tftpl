@@ -21,6 +21,7 @@ spec:
           dst: ${file.path}
           perm: "0640"
       %{~ endfor ~}
+      hostname: ${cp.name}
       installFlags:
         - --disable-components=metrics-server
         - --enable-metrics-scraper
@@ -34,6 +35,7 @@ spec:
           port: ${ssh_port}
           user: ${ssh_username}
       role: worker
+      hostname: ${w.name}
       installFlags:
         - --enable-cloud-provider=true
   %{~ endfor ~}
