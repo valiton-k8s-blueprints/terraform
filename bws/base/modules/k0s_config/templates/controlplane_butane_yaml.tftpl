@@ -13,29 +13,31 @@ passwd:
 storage:
   directories:
     - path: /etc/ssl/etcd
-      mode: 0750
+      mode: 0555
+    - path: /etc/ssl/etcd/server
+      mode: 0500
       user:
         name: etcd
-    - path: /etc/ssl/etcd-client
-      mode: 0750
+    - path: /etc/ssl/etcd/client
+      mode: 0550
       user:
         name: kube-apiserver
   files:
     - path: /etc/flatcar/update.conf
-      mode: 0420
+      mode: 0440
       overwrite: true
       contents:
         inline: |
           REBOOT_STRATEGY=etcd-lock
-          LOCKSMITHD_ETCD_KEYFILE=/etc/ssl/etcd-client/client.key
-          LOCKSMITHD_ETCD_CERTFILE=/etc/ssl/etcd-client/client.crt
+          LOCKSMITHD_ETCD_KEYFILE=/etc/ssl/etcd/client/client.key
+          LOCKSMITHD_ETCD_CERTFILE=/etc/ssl/etcd/client/client.crt
           LOCKSMITHD_ETCD_CAFILE=/etc/ssl/etcd/etcd-ca.crt
           LOCKSMITHD_GROUP=controlplanes
           LOCKSMITHD_REBOOT_WINDOW_START="03:00"
           LOCKSMITHD_REBOOT_WINDOW_LENGTH=1h
     %{~ for f in files }
     - path: ${f.path}
-      mode: 0420
+      mode: ${f.mode}
       contents:
         inline: ${jsonencode(f.content)}
       user:
@@ -56,9 +58,9 @@ systemd:
             Environment="ETCD_NAME=${hostname}"
             Environment="ETCD_SSL_DIR=/etc/ssl/etcd"
             Environment="ETCD_OPTS=\
-              --cert-file=/etc/ssl/certs/server.crt --key-file=/etc/ssl/certs/server.key \
+              --cert-file=/etc/ssl/certs/server.crt --key-file=/etc/ssl/certs/server/server.key \
               --client-cert-auth --trusted-ca-file=/etc/ssl/certs/etcd-ca.crt \
-              --peer-client-cert-auth --peer-trusted-ca-file=/etc/ssl/certs/etcd-ca.crt --peer-cert-file=/etc/ssl/certs/peer.crt --peer-key-file=/etc/ssl/certs/peer.key \
+              --peer-client-cert-auth --peer-trusted-ca-file=/etc/ssl/certs/etcd-ca.crt --peer-cert-file=/etc/ssl/certs/peer.crt --peer-key-file=/etc/ssl/certs/server/peer.key \
               --listen-peer-urls=https://${private_ip}:2380 \
               --listen-client-urls=https://0.0.0.0:2379,https://0.0.0.0:4001 \
               --advertise-client-urls=https://${private_ip}:2379,https://${private_ip}:4001 \
