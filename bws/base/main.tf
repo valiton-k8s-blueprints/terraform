@@ -80,6 +80,17 @@ module "talos-config" {
   cluster_domain              = var.cluster_domain
 }
 
+module "k0s-config" {
+  source = "./modules/k0s_config"
+
+  count = var.k8s_distribution == "k0s" ? 1 : 0
+
+  clustername            = var.base_name
+  controlplane_fixed_ips = module.network.controlplane_fixed_ips
+  worker_user_data       = var.worker_user_data
+  controlplane_user_data = var.controlplane_user_data
+}
+
 module "kubeone-config" {
   source = "./modules/kubeone_config"
 
@@ -130,14 +141,14 @@ module "k0s-bootstrap" {
 
 locals {
   controlplane_user_data = {
-    talos   = var.k8s_distribution == "talos" ? module.talos-config[0].controlplane_machine_configuration : null
-    kubeone = var.k8s_distribution == "kubeone" ? module.kubeone-config[0].controlplane_userdata : null
-    k0s     = var.controlplane_user_data
+    talos   = var.k8s_distribution == "talos" ? [for _ in range(var.controlplane_count) : module.talos-config[0].controlplane_machine_configuration] : null
+    kubeone = var.k8s_distribution == "kubeone" ? [for _ in range(var.controlplane_count) : module.kubeone-config[0].controlplane_userdata] : null
+    k0s     = var.k8s_distribution == "k0s" ? module.k0s-config[0].controlplane_configs : null
   }
   worker_user_data = {
-    talos   = var.k8s_distribution == "talos" ? module.talos-config[0].worker_machine_configuration : null
+    talos   = var.k8s_distribution == "talos" ? [for _ in range(var.worker_count) : module.talos-config[0].worker_machine_configuration] : null
     kubeone = null
-    k0s     = var.worker_user_data
+    k0s     = var.k8s_distribution == "k0s" ? [for _ in range(var.worker_count) : module.k0s-config[0].worker_config] : null
   }
 }
 

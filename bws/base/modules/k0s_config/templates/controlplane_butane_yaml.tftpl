@@ -1,0 +1,61 @@
+variant: flatcar
+version: 1.1.0
+kernel_arguments:
+  should_not_exist:
+    - flatcar.autologin
+storage:
+  directories:
+    - path: /etc/ssl/etcd
+      mode: 0750
+      user:
+        name: etcd
+    - path: /etc/ssl/etcd-client
+      mode: 0750
+      user:
+        name: kube-apiserver
+  files:
+   - path: /etc/flatcar/update.conf
+     overwrite: true
+     contents:
+        inline: |
+          REBOOT_STRATEGY=etcd-lock
+          LOCKSMITHD_ETCD_KEYFILE=/etc/ssl/etcd-client/client.key
+          LOCKSMITHD_ETCD_CERTFILE=/etc/ssl/etcd-client/client.crt
+          LOCKSMITHD_ETCD_CAFILE=/etc/ssl/etcd/etcd-ca.crt
+          LOCKSMITHD_GROUP=controlplanes
+          LOCKSMITHD_REBOOT_WINDOW_START="03:00"
+          LOCKSMITHD_REBOOT_WINDOW_LENGTH=1h
+     mode:0420
+    %{~ for f in files ~}
+    - path: ${f.path}
+      contents:
+        inline: ${f.content}
+      mode: 0420
+      user:
+        name: ${f.user}
+    %{~ endfor ~}
+systemd:
+  units:
+    - name: systemd-sysupdate-reboot.service
+      mask: true
+    - name: systemd-sysupdate-reboot.timer
+      mask: true
+    - name: etcd-member.service
+      enabled: true
+      dropins:
+        - name: 20-clct-etcd-member.conf
+          contents: |
+            [Service]
+            Environment="ETCD_NAME=${hostname}"
+            Environment="ETCD_SSL_DIR=/etc/ssl/etcd"
+            Environment="ETCD_OPTS=\
+              --cert-file=/etc/ssl/certs/server.crt --key-file=/etc/ssl/certs/server.key \
+              --client-cert-auth --trusted-ca-file=/etc/ssl/certs/etcd-ca.crt \
+              --peer-client-cert-auth --peer-trusted-ca-file=/etc/ssl/certs/etcd-ca.crt --peer-cert-file=/etc/ssl/certs/peer.crt --peer-key-file=/etc/ssl/certs/peer.key \
+              --listen-peer-urls=https://${private_ip}:2380 \
+              --listen-client-urls=https://0.0.0.0:2379,https://0.0.0.0:4001 \
+              --advertise-client-urls=https://${private_ip}:2379,https://${private_ip}:4001 \
+              --initial-advertise-peer-urls=httsp://${private_ip}:2380 \
+              --initial-cluster=${join(",", [for m in members : "${m.hostname}=https://${m.private_ip}:2380"])} \
+              --initial-cluster-state=new \
+              --initial-cluster-token=${clustername}"
