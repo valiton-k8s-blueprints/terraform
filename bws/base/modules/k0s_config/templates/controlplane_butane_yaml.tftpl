@@ -6,10 +6,12 @@ kernel_arguments:
 passwd:
   users:
     - name: etcd
+      uid: 998
       system: true
       no_create_home: true
       shell: /usr/sbin/nologin
     - name: kube-apiserver
+      uid: 1001
       system: true
       no_create_home: true
       shell: /usr/sbin/nologin
