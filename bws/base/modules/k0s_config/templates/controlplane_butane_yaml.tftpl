@@ -3,6 +3,16 @@ version: 1.1.0
 kernel_arguments:
   should_not_exist:
     - flatcar.autologin
+passwd:
+  users:
+    - name: etcd
+      system: true
+      no_create_home: true
+      shell: /usr/sbin/nologin
+    - name: kube-apiserver
+      system: true
+      no_create_home: true
+      shell: /usr/sbin/nologin
 storage:
   directories:
     - path: /etc/ssl/etcd
