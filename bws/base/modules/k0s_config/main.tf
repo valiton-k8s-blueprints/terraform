@@ -194,9 +194,9 @@ data "ct_config" "worker_ignition" {
   strict  = true
   content = local.worker_config
 
-  snippets = [
+  snippets = var.worker_user_data != null ? [
     var.worker_user_data
-  ]
+  ] : []
 }
 
 data "ct_config" "controlplane_ignition" {
@@ -204,7 +204,7 @@ data "ct_config" "controlplane_ignition" {
   strict  = true
   content = local.controlplane_configs[count.index]
 
-  snippets = [
+  snippets = var.controlplane_user_data != null ? [
     var.controlplane_user_data
-  ]
+  ] : []
 }
