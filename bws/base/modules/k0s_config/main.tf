@@ -182,7 +182,7 @@ resource "tls_cert_request" "client_csr" {
     common_name = "etcd-peer-${count.index}"
   }
 
-  ip_addresses = [var.controlplane_fixed_ips[count.index]]
+  ip_addresses = [var.controlplane_fixed_ips[count.index], "127.0.0.1"]
 }
 
 resource "tls_locally_signed_cert" "client_crt" {
