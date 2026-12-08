@@ -11,11 +11,11 @@ variable "controlplane_fixed_ips" {
 variable "worker_user_data" {
   description = "User data for worker"
   type        = string
-  default     = null
+  default     = ""
 }
 
 variable "controlplane_user_data" {
   description = "User data for controlplane"
   type        = string
-  default     = null
+  default     = ""
 }
