@@ -37,43 +37,43 @@ locals {
             path    = "/etc/ssl/etcd/etcd-ca.crt"
             content = tls_self_signed_cert.etcd_ca_cert.cert_pem
             user    = "etcd"
-            mode    = 0444
+            mode    = "0444"
           },
           {
             path    = "/etc/ssl/etcd/server/server.crt"
             content = local.certs.server[index].cert_pem
             user    = "etcd"
-            mode    = 0400
+            mode    = "0400"
           },
           {
             path    = "/etc/ssl/etcd/server/server.key"
             content = local.keys.server[index].private_key_pem
             user    = "etcd"
-            mode    = 0400
+            mode    = "0400"
           },
           {
             path    = "/etc/ssl/etcd/server/peer.crt"
             content = local.certs.peer[index].cert_pem
             user    = "etcd"
-            mode    = 0400
+            mode    = "0400"
           },
           {
             path    = "/etc/ssl/etcd/server/peer.key"
             content = local.keys.peer[index].private_key_pem
             user    = "etcd"
-            mode    = 0400
+            mode    = "0400"
           },
           {
             path    = "/etc/ssl/etcd/client/client.crt"
             content = local.certs.client[index].cert_pem
             user    = "kube-apiserver"
-            mode    = 0440
+            mode    = "0440"
           },
           {
             path    = "/etc/ssl/etcd/client/client.key"
             content = local.keys.client[index].private_key_pem
             user    = "kube-apiserver"
-            mode    = 0440
+            mode    = "0440"
           }
         ]
         hostname    = "${var.clustername}-controlplane-${index}"
