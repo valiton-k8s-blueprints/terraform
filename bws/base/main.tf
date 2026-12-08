@@ -171,7 +171,6 @@ module "instances" {
   controlplane_port_id         = module.network.controlplane_port_id
   controlplane_user_data       = local.controlplane_user_data[var.k8s_distribution]
   keypair_name                 = var.k8s_distribution == "talos" ? null : openstack_compute_keypair_v2.keypair[0].name
-  provisioning_format          = var.provisioning_format
 }
 
 module "bastion" {
