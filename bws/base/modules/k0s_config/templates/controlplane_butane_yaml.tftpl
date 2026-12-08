@@ -14,9 +14,10 @@ storage:
       user:
         name: kube-apiserver
   files:
-   - path: /etc/flatcar/update.conf
-     overwrite: true
-     contents:
+    - path: /etc/flatcar/update.conf
+      mode: 0420
+      overwrite: true
+      contents:
         inline: |
           REBOOT_STRATEGY=etcd-lock
           LOCKSMITHD_ETCD_KEYFILE=/etc/ssl/etcd-client/client.key
@@ -25,15 +26,14 @@ storage:
           LOCKSMITHD_GROUP=controlplanes
           LOCKSMITHD_REBOOT_WINDOW_START="03:00"
           LOCKSMITHD_REBOOT_WINDOW_LENGTH=1h
-     mode:0420
-    %{~ for f in files ~}
+    %{~ for f in files }
     - path: ${f.path}
-      contents:
-        inline: ${f.content}
       mode: 0420
+      contents:
+        inline: ${jsonencode(f.content)}
       user:
         name: ${f.user}
-    %{~ endfor ~}
+    %{~ endfor }
 systemd:
   units:
     - name: systemd-sysupdate-reboot.service
