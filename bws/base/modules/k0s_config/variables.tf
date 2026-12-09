@@ -1,11 +1,6 @@
-variable "clustername" {
-  description = "Name for the etcd cluster"
-  type        = string
-}
-
-variable "controlplane_fixed_ips" {
-  description = "list of controlplanes internal ips"
-  type        = list(string)
+variable "controlplane_count" {
+  description = "number of controlplanes"
+  type        = number
 }
 
 variable "worker_user_data" {

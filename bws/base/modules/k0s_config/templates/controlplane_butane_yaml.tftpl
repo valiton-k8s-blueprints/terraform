@@ -3,80 +3,20 @@ version: 1.1.0
 kernel_arguments:
   should_not_exist:
     - flatcar.autologin
-passwd:
-  users:
-    - name: kube-apiserver
-      uid: 1001
-      system: true
-      no_create_home: true
-      shell: /usr/sbin/nologin
 storage:
-  directories:
-    - path: /etc/ssl/etcd
-      mode: 0555
-    - path: /etc/ssl/etcd/server
-      mode: 0500
-      user:
-        name: etcd
-    - path: /etc/ssl/etcd/client
-      mode: 0550
-      user:
-        name: kube-apiserver
   files:
     - path: /etc/flatcar/update.conf
       mode: 0440
       overwrite: true
       contents:
         inline: |
-          REBOOT_STRATEGY=etcd-lock
-          LOCKSMITHD_REBOOT_WINDOW_START="03:00"
-          LOCKSMITHD_REBOOT_WINDOW_LENGTH=1h
-    %{~ for f in files }
-    - path: ${f.path}
-      mode: ${f.mode}
-      contents:
-        inline: ${jsonencode(f.content)}
-      user:
-        name: ${f.user}
-    %{~ endfor }
+          LOCKSMITHD_REBOOT_WINDOW_START="${window}"
+          LOCKSMITHD_REBOOT_WINDOW_LENGTH=25m
 systemd:
   units:
     - name: systemd-sysupdate-reboot.service
       mask: true
     - name: systemd-sysupdate-reboot.timer
       mask: true
-    - name: etcd-member.service
-      enabled: true
-      dropins:
-        - name: 20-clct-etcd-member.conf
-          contents: |
-            [Service]
-            Environment="ETCD_NAME=${hostname}"
-            Environment="ETCD_SSL_DIR=/etc/ssl/etcd"
-            Environment="ETCD_OPTS=\
-              --enable-v2 \
-              --tls-min-version=TLS1.3 \
-              --cert-file=/etc/ssl/certs/server/server.crt --key-file=/etc/ssl/certs/server/server.key \
-              --client-cert-auth --trusted-ca-file=/etc/ssl/certs/etcd-ca.crt \
-              --peer-client-cert-auth --peer-trusted-ca-file=/etc/ssl/certs/etcd-ca.crt --peer-cert-file=/etc/ssl/certs/server/peer.crt --peer-key-file=/etc/ssl/certs/server/peer.key \
-              --listen-peer-urls=https://${private_ip}:2380 \
-              --listen-client-urls=https://127.0.0.1:2379 \
-              --advertise-client-urls=https://127.0.0.1:2379 \
-              --initial-advertise-peer-urls=https://${private_ip}:2380 \
-              --initial-cluster=${join(",", [for m in members : "${m.hostname}=https://${m.private_ip}:2380"])} \
-              --initial-cluster-state=new \
-              --initial-cluster-token=${clustername}"
-    - name: locksmithd.service
-      enabled: true
-      dropins:
-        - name: 20-clct-locksmithd.conf
-          contents: |
-            [Service]
-            ExecStart=
-            ExecStart=/usr/lib/locksmith/locksmithd \
-              --endpoint=https://127.0.0.1:2379 \
-              --etcd-keyfile=/etc/ssl/etcd/client/client.key \
-              --etcd-certfile=/etc/ssl/etcd/client/client.crt \
-              --etcd-cafile=/etc/ssl/etcd/etcd-ca.crt \
-              --group=locksmithd
-
+    - name: containerd.service
+      mask: true

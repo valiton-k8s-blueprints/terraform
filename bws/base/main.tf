@@ -85,8 +85,7 @@ module "k0s-config" {
 
   count = var.k8s_distribution == "k0s" ? 1 : 0
 
-  clustername            = var.base_name
-  controlplane_fixed_ips = module.network.controlplane_fixed_ips
+  controlplane_count     = var.controlplane_count
   worker_user_data       = var.worker_user_data
   controlplane_user_data = var.controlplane_user_data
 }
