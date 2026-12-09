@@ -29,11 +29,6 @@ storage:
       contents:
         inline: |
           REBOOT_STRATEGY=etcd-lock
-          LOCKSMITHD_ENDPOINT=https://127.0.0.1:2379
-          LOCKSMITHD_ETCD_KEYFILE=/etc/ssl/etcd/client/client.key
-          LOCKSMITHD_ETCD_CERTFILE=/etc/ssl/etcd/client/client.crt
-          LOCKSMITHD_ETCD_CAFILE=/etc/ssl/etcd/etcd-ca.crt
-          LOCKSMITHD_GROUP=controlplanes
           LOCKSMITHD_REBOOT_WINDOW_START="03:00"
           LOCKSMITHD_REBOOT_WINDOW_LENGTH=1h
     %{~ for f in files }
@@ -70,4 +65,17 @@ systemd:
               --initial-cluster=${join(",", [for m in members : "${m.hostname}=https://${m.private_ip}:2380"])} \
               --initial-cluster-state=new \
               --initial-cluster-token=${clustername}"
+    - name: locksmithd.service
+      enabled: true
+      dropins:
+        - name: 20-clct-locksmithd.conf
+          contents: |
+            [Service]
+            ExecStart=
+            ExecStart=/usr/lib/locksmith/locksmithd \
+              --endpoint=https://127.0.0.1:2379 \
+              --etcd-keyfile=/etc/ssl/etcd/client/client.key \
+              --etcd-certfile=/etc/ssl/etcd/client/client.crt \
+              --etcd-cafile=/etc/ssl/etcd/etcd-ca.crt \
+              --group=locksmithd
 
