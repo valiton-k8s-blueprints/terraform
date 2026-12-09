@@ -64,6 +64,7 @@ systemd:
               --listen-peer-urls=https://${private_ip}:2380 \
               --listen-client-urls=https://${private_ip}:2379,https://127.0.0.1:2379 \
               --advertise-client-urls=https://${private_ip}:2379 \
+              --initial-advertise-peer-urls=https://${private_ip}:2380 \
               --initial-cluster=${join(",", [for m in members : "${m.hostname}=https://${m.private_ip}:2380"])} \
               --initial-cluster-state=new \
               --initial-cluster-token=${clustername}"
