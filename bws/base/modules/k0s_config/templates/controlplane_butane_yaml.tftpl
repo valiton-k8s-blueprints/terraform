@@ -29,6 +29,7 @@ storage:
       contents:
         inline: |
           REBOOT_STRATEGY=etcd-lock
+          LOCKSMITHD_ENDPOINT=https://127.0.0.1:2379
           LOCKSMITHD_ETCD_KEYFILE=/etc/ssl/etcd/client/client.key
           LOCKSMITHD_ETCD_CERTFILE=/etc/ssl/etcd/client/client.crt
           LOCKSMITHD_ETCD_CAFILE=/etc/ssl/etcd/etcd-ca.crt
