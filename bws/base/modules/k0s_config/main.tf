@@ -1,12 +1,12 @@
 locals {
   server = {
-    usages = ["digital_signature", "key_encipherment", "server_auth"]
+    usages = ["digital_signature", "key_encipherment", "server_auth", "client_auth"]
   }
   peer = {
     usages = ["digital_signature", "key_encipherment", "server_auth", "client_auth"]
   }
   client = {
-    usages = ["digital_signature", "key_encipherment", "client_auth"]
+    usages = ["digital_signature", "key_encipherment", "server_auth", "client_auth"]
   }
   certs = {
     server = tls_locally_signed_cert.server_crt
