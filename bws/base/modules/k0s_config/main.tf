@@ -87,8 +87,8 @@ locals {
 }
 
 resource "tls_private_key" "etcd_ca_key" {
-  algorithm   = "ECDSA"
-  ecdsa_curve = "P384"
+  algorithm = "RSA"
+  rsa_bits  = 2048
 }
 
 resource "tls_self_signed_cert" "etcd_ca_cert" {
@@ -112,8 +112,8 @@ resource "tls_self_signed_cert" "etcd_ca_cert" {
 resource "tls_private_key" "server_key" {
   count = length(var.controlplane_fixed_ips)
 
-  algorithm   = "ECDSA"
-  ecdsa_curve = "P384"
+  algorithm = "RSA"
+  rsa_bits  = 2048
 }
 
 resource "tls_cert_request" "server_csr" {
@@ -142,8 +142,8 @@ resource "tls_locally_signed_cert" "server_crt" {
 resource "tls_private_key" "peer_key" {
   count = length(var.controlplane_fixed_ips)
 
-  algorithm   = "ECDSA"
-  ecdsa_curve = "P384"
+  algorithm = "RSA"
+  rsa_bits  = 2048
 }
 
 resource "tls_cert_request" "peer_csr" {
@@ -172,8 +172,8 @@ resource "tls_locally_signed_cert" "peer_crt" {
 resource "tls_private_key" "client_key" {
   count = length(var.controlplane_fixed_ips)
 
-  algorithm   = "ECDSA"
-  ecdsa_curve = "P384"
+  algorithm = "RSA"
+  rsa_bits  = 2048
 }
 
 resource "tls_cert_request" "client_csr" {
