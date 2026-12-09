@@ -121,8 +121,10 @@ resource "tls_cert_request" "server_csr" {
   private_key_pem = tls_private_key.server_key[count.index].private_key_pem
 
   subject {
-    common_name = "etcd-server-${count.index}"
+    common_name = "${var.clustername}-controlplane-${count.index}"
   }
+
+  ip_addresses = [var.controlplane_fixed_ips[count.index], "127.0.0.1"]
 }
 
 resource "tls_locally_signed_cert" "server_crt" {
@@ -149,7 +151,7 @@ resource "tls_cert_request" "peer_csr" {
   private_key_pem = tls_private_key.peer_key[count.index].private_key_pem
 
   subject {
-    common_name = "etcd-peer-${count.index}"
+    common_name = "var.controlplane_fixed_ips[count.index]"
   }
 
   ip_addresses = [var.controlplane_fixed_ips[count.index]]
@@ -179,10 +181,11 @@ resource "tls_cert_request" "client_csr" {
   private_key_pem = tls_private_key.client_key[count.index].private_key_pem
 
   subject {
-    common_name = "etcd-peer-${count.index}"
+    common_name = "etcd-client-${count.index}"
   }
 
-  ip_addresses = [var.controlplane_fixed_ips[count.index], "127.0.0.1"]
+  dns_names    = ["localhost"]
+  ip_addresses = ["127.0.0.1"]
 }
 
 resource "tls_locally_signed_cert" "client_crt" {
