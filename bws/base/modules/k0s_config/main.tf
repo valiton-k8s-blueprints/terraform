@@ -181,7 +181,7 @@ resource "tls_cert_request" "client_csr" {
   private_key_pem = tls_private_key.client_key[count.index].private_key_pem
 
   subject {
-    common_name = "etcd-client-${count.index}"
+    common_name = "127.0.0.1"
   }
 
   dns_names    = ["localhost"]
