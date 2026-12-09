@@ -57,16 +57,7 @@ spec:
             authentication-token-webhook-config-file: /var/lib/k0s/keystone/k8s-keystone-auth-webhook.yaml
         network:
           provider: calico
-        podSecurityPolicy:
-          defaultPolicy: 00-k0s-privileged
         storage:
-          etcd:
-            externalCluster:
-              endpoints:
-                - https://127.0.0.1:2379
-              etcdPrefix: ${cluster_name}
-              caFile: /etc/ssl/etcd/etcd-ca.crt
-              clientCertFile: /etc/ssl/etcd/client/client.crt
-              clientKeyFile: /etc/ssl/etcd/client/client.key
+          type: etcd
         telemetry:
           enabled: false
