@@ -58,6 +58,7 @@ systemd:
             Environment="ETCD_NAME=${hostname}"
             Environment="ETCD_SSL_DIR=/etc/ssl/etcd"
             Environment="ETCD_OPTS=\
+              --tls-min-version=TLS1.3
               --cert-file=/etc/ssl/certs/server/server.crt --key-file=/etc/ssl/certs/server/server.key \
               --client-cert-auth --trusted-ca-file=/etc/ssl/certs/etcd-ca.crt \
               --peer-client-cert-auth --peer-trusted-ca-file=/etc/ssl/certs/etcd-ca.crt --peer-cert-file=/etc/ssl/certs/server/peer.crt --peer-key-file=/etc/ssl/certs/server/peer.key \
