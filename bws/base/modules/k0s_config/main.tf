@@ -151,7 +151,7 @@ resource "tls_cert_request" "peer_csr" {
   private_key_pem = tls_private_key.peer_key[count.index].private_key_pem
 
   subject {
-    common_name = "var.controlplane_fixed_ips[count.index]"
+    common_name = var.controlplane_fixed_ips[count.index]
   }
 
   ip_addresses = [var.controlplane_fixed_ips[count.index]]
