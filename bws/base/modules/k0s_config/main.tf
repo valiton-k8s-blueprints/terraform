@@ -21,7 +21,7 @@ data "ct_config" "worker_ignition" {
 }
 
 data "ct_config" "controlplane_ignition" {
-  count   = length(var.controlplane_count)
+  count   = var.controlplane_count
   strict  = true
   content = local.controlplane_configs[count.index]
 
