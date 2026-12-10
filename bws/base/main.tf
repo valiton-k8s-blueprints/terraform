@@ -85,9 +85,12 @@ module "k0s-config" {
 
   count = var.k8s_distribution == "k0s" ? 1 : 0
 
-  controlplane_count     = var.controlplane_count
-  worker_user_data       = var.worker_user_data
-  controlplane_user_data = var.controlplane_user_data
+  controlplane_count         = var.controlplane_count
+  worker_user_data           = var.worker_user_data
+  controlplane_user_data     = var.controlplane_user_data
+  update_server              = var.update_server
+  controlplane_updates_group = var.controlplane_updates_group
+  worker_updates_group       = var.worker_updates_group
 }
 
 module "kubeone-config" {

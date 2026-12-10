@@ -3,6 +3,15 @@ version: 1.1.0
 kernel_arguments:
   should_not_exist:
     - flatcar.autologin
+storage:
+  files:
+    - path: /etc/flatcar/update.conf
+      mode: 0440
+      overwrite: true
+      contents:
+        inline: |
+          SERVER=${updates_server}
+          GROUP=${worker_updates_group}
 systemd:
   units:
     - name: systemd-sysupdate-reboot.service

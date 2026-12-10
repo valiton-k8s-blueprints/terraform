@@ -4,11 +4,19 @@ locals {
     templatefile(
       "${path.module}/templates/controlplane_butane_yaml.tftpl",
       {
-        window = "0${1 + floor(i / 2)}:${i % 2 == 0 ? "00" : "30"}"
+        window                     = "0${1 + floor(i / 2)}:${i % 2 == 0 ? "00" : "30"}"
+        update_server              = var.update_server
+        controlplane_updates_group = var.controlplane_updates_group
       }
     )
   ]
-  worker_config = templatefile("${path.module}/templates/worker_butane_yaml.tftpl", {})
+  worker_config = templatefile(
+    "${path.module}/templates/worker_butane_yaml.tftpl",
+    {
+      update_server        = var.update_server
+      worker_updates_group = var.worker_updates_group
+    }
+  )
 }
 
 data "ct_config" "worker_ignition" {

@@ -235,3 +235,21 @@ variable "ssh_username" {
   type        = string
   default     = null
 }
+
+variable "update_server" {
+  description = "Nebraska server url"
+  type        = string
+  default     = "https://public.update.flatcar-linux.net/v1/update/"
+}
+
+variable "controlplane_updates_group" {
+  description = "Group for controlplanes for updates"
+  type        = string
+  default     = "stable"
+}
+
+variable "worker_updates_group" {
+  description = "Group for workers for updates"
+  type        = string
+  default     = "stable"
+}

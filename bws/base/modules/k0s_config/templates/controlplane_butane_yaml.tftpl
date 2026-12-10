@@ -10,6 +10,8 @@ storage:
       overwrite: true
       contents:
         inline: |
+          SERVER=${update_server}
+          GROUP=${controlplane_updates_group}
           LOCKSMITHD_REBOOT_WINDOW_START="${window}"
           LOCKSMITHD_REBOOT_WINDOW_LENGTH=25m
 systemd:
