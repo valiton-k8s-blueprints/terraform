@@ -67,3 +67,8 @@ output "internal_security_group_name" {
 output "cluster_health" {
   value = var.k8s_distribution == "talos" ? module.bootstrap_talos[0].cluster_health : null
 }
+
+output "controlplane_instances" {
+  description = "created controlplane instances"
+  value       = module.instances.controlplane_instances
+}
