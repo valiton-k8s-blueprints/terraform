@@ -25,6 +25,9 @@ spec:
       installFlags:
         - --disable-components=metrics-server
         - --enable-metrics-scraper
+        - --enable-dynamic-config
+        - --env AUTOPILOT_HOSTNAME=${cp.name}
+
   %{~ endfor ~}
   %{~ for w in worker_instances ~}
     - ssh:
