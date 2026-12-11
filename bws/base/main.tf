@@ -80,6 +80,19 @@ module "talos-config" {
   cluster_domain              = var.cluster_domain
 }
 
+module "k0s-config" {
+  source = "./modules/k0s_config"
+
+  count = var.k8s_distribution == "k0s" ? 1 : 0
+
+  controlplane_count         = var.controlplane_count
+  worker_user_data           = var.worker_user_data
+  controlplane_user_data     = var.controlplane_user_data
+  update_server              = var.update_server
+  controlplane_updates_group = var.controlplane_updates_group
+  worker_updates_group       = var.worker_updates_group
+}
+
 module "kubeone-config" {
   source = "./modules/kubeone_config"
 
@@ -124,13 +137,20 @@ module "k0s-bootstrap" {
   k8s_keystone_ca             = module.config.k8s_keystone_ca
 
   os_token = var.os_token
+
+  ssh_username = var.ssh_username
 }
 
 locals {
   controlplane_user_data = {
-    talos   = var.k8s_distribution == "talos" ? module.talos-config[0].controlplane_machine_configuration : null
-    kubeone = var.k8s_distribution == "kubeone" ? module.kubeone-config[0].controlplane_userdata : null
-    k0s     = null
+    talos   = var.k8s_distribution == "talos" ? [for _ in range(var.controlplane_count) : module.talos-config[0].controlplane_machine_configuration] : null
+    kubeone = var.k8s_distribution == "kubeone" ? [for _ in range(var.controlplane_count) : module.kubeone-config[0].controlplane_userdata] : null
+    k0s     = var.k8s_distribution == "k0s" ? module.k0s-config[0].controlplane_configs : null
+  }
+  worker_user_data = {
+    talos   = var.k8s_distribution == "talos" ? [for _ in range(var.worker_count) : module.talos-config[0].worker_machine_configuration] : null
+    kubeone = null
+    k0s     = var.k8s_distribution == "k0s" ? [for _ in range(var.worker_count) : module.k0s-config[0].worker_config] : null
   }
 }
 
@@ -146,7 +166,7 @@ module "instances" {
   worker_volume_type           = var.worker_volume_type
   worker_volume_size           = var.worker_volume_size
   worker_port_id               = module.network.worker_port_id
-  worker_user_data             = var.k8s_distribution == "talos" ? module.talos-config[0].worker_machine_configuration : null
+  worker_user_data             = local.worker_user_data[var.k8s_distribution]
   controlplane_instance_flavor = var.controlplane_instance_flavor
   controlplane_volume_type     = var.controlplane_volume_type
   controlplane_volume_size     = var.controlplane_volume_size

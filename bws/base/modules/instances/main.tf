@@ -17,7 +17,7 @@ resource "openstack_compute_instance_v2" "worker" {
   name              = "${var.name_prefix}-worker-${count.index}"
   availability_zone = var.availability_zone
   flavor_id         = data.openstack_compute_flavor_v2.worker_flavor.id
-  user_data         = var.worker_user_data
+  user_data         = var.worker_user_data == null ? null : var.worker_user_data[count.index]
   key_pair          = var.keypair_name
 
   block_device {
@@ -45,7 +45,7 @@ resource "openstack_compute_instance_v2" "controlplane" {
   name              = "${var.name_prefix}-controlplane-${count.index}"
   availability_zone = var.availability_zone
   flavor_id         = data.openstack_compute_flavor_v2.controlplane_flavor.id
-  user_data         = var.controlplane_user_data
+  user_data         = var.controlplane_user_data == null ? null : var.controlplane_user_data[count.index]
   key_pair          = var.keypair_name
 
   block_device {

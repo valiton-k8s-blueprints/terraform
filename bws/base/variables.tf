@@ -218,3 +218,38 @@ variable "keystone_auth_port" {
   type        = number
 }
 
+variable "controlplane_user_data" {
+  description = "User data to pass to controlplane instances"
+  type        = string
+  default     = null
+}
+
+variable "worker_user_data" {
+  description = "User data to pass to worker instances"
+  type        = string
+  default     = null
+}
+
+variable "ssh_username" {
+  description = "Username for ssh connection"
+  type        = string
+  default     = null
+}
+
+variable "update_server" {
+  description = "Nebraska server url"
+  type        = string
+  default     = "https://public.update.flatcar-linux.net/v1/update/"
+}
+
+variable "controlplane_updates_group" {
+  description = "Group for controlplanes for updates"
+  type        = string
+  default     = "stable"
+}
+
+variable "worker_updates_group" {
+  description = "Group for workers for updates"
+  type        = string
+  default     = "stable"
+}

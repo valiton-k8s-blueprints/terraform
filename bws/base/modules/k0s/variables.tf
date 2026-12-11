@@ -56,3 +56,9 @@ variable "os_token" {
   description = "Openstack authentication token"
   type        = string
 }
+
+variable "ssh_username" {
+  description = "Username for ssh connection"
+  type        = string
+  default     = null
+}

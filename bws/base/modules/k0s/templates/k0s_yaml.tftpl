@@ -21,9 +21,13 @@ spec:
           dst: ${file.path}
           perm: "0640"
       %{~ endfor ~}
+      hostname: ${cp.name}
       installFlags:
         - --disable-components=metrics-server
         - --enable-metrics-scraper
+        - --enable-dynamic-config
+        - --env AUTOPILOT_HOSTNAME=${cp.name}
+
   %{~ endfor ~}
   %{~ for w in worker_instances ~}
     - ssh:
@@ -34,6 +38,7 @@ spec:
           port: ${ssh_port}
           user: ${ssh_username}
       role: worker
+      hostname: ${w.name}
       installFlags:
         - --enable-cloud-provider=true
   %{~ endfor ~}
@@ -55,8 +60,6 @@ spec:
             authentication-token-webhook-config-file: /var/lib/k0s/keystone/k8s-keystone-auth-webhook.yaml
         network:
           provider: calico
-        podSecurityPolicy:
-          defaultPolicy: 00-k0s-privileged
         storage:
           type: etcd
         telemetry:
