@@ -75,5 +75,5 @@ output "controlplane_instances" {
 
 output "k0s_config" {
   description = "K0s cluster config"
-  value = var.k8s_distribution == "k0s" ? module.k0s-bootstrap[1].k0s_config : ""
+  value = var.k8s_distribution == "k0s" ? module.k0s-bootstrap[0].k0s_config : ""
 }
