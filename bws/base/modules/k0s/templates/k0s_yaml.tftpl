@@ -44,5 +44,6 @@ spec:
   %{~ endfor ~}
   k0s:
     version: ${k0s_version}
+    dynamicConfig: true
     config:
       ${indent(6, k0s_config)}
