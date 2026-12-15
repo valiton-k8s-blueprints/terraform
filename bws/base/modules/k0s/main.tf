@@ -1,12 +1,19 @@
 locals {
+  k0s_config = templatefile(
+    "${path.module}/templates/k0s_config.tftpl",
+    {
+      cluster_name : var.cluster_name,
+      kube_api_external_ip : var.kube_api_external_ip,
+      kube_api_external_port : var.kube_api_external_port
+    }
+  )
   k0s_yaml = templatefile(
     "${path.module}/templates/k0s_yaml.tftpl",
     {
       cluster_name : var.cluster_name,
       bastion_public_ip : var.kube_api_external_ip,
-      kube_api_external_ip : var.kube_api_external_ip,
-      kube_api_external_port : var.kube_api_external_port,
       k0s_version : var.k0s_version,
+      k0s_config : local.k0s_config,
       ssh_username : var.ssh_username,
       ssh_port : 22,
       controlplane_instances : var.controlplane_instances,

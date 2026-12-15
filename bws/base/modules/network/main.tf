@@ -125,7 +125,7 @@ resource "openstack_networking_port_v2" "bastion_port" {
 
 resource "openstack_networking_port_v2" "worker_port" {
   count      = var.worker_count
-  name       = "${var.name_prefix}-worker-${count.index}"
+  name       = "${var.name_prefix}-worker-${count.index}-0"
   network_id = openstack_networking_network_v2.private_network.id
   security_group_ids = concat(
     var.enable_ssh_bastion ? [openstack_networking_secgroup_v2.external.id] : [],
@@ -139,7 +139,7 @@ resource "openstack_networking_port_v2" "worker_port" {
 
 resource "openstack_networking_port_v2" "controlplane_port" {
   count      = var.controlplane_count
-  name       = "${var.name_prefix}-controlplane-${count.index}"
+  name       = "${var.name_prefix}-controlplane-${count.index}-0"
   network_id = openstack_networking_network_v2.private_network.id
   security_group_ids = [
     openstack_networking_secgroup_v2.external.id,

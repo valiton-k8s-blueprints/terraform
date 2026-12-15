@@ -1,0 +1,19 @@
+apiVersion: k0s.k0sproject.io/v1beta1
+kind: Cluster
+metadata:
+name: ${cluster_name}
+spec:
+api:
+  externalAddress: ${kube_api_external_ip}
+  sans:
+      - ${kube_api_external_ip}
+  k0sApiPort: 9443
+  port: ${kube_api_external_port}
+  extraArgs:
+    authentication-token-webhook-config-file: /var/lib/k0s/keystone/k8s-keystone-auth-webhook.yaml
+network:
+  provider: calico
+storage:
+  type: etcd
+telemetry:
+  enabled: false
