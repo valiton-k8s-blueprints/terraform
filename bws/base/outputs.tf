@@ -77,3 +77,13 @@ output "k0s_config" {
   description = "K0s cluster config"
   value = var.k8s_distribution == "k0s" ? module.k0s-bootstrap[0].k0s_config : ""
 }
+
+output "k8s_keystone_ca" {
+  description = "CA for k8s-keystone"
+  value       = module.config.k8s_keystone_ca
+}
+
+output "security_groups" {
+  description = "Created security groups"
+  value       = module.network.security_groups
+}

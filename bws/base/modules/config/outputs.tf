@@ -17,4 +17,3 @@ output "openstack_ccm_secret" {
   description = "Secret YAML for Openstack CCM"
   value       = local.openstack_ccm_secret
 }
-
